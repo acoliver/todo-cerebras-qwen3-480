@@ -1,0 +1,61 @@
+{
+  "name": "todo-ai-app",
+  "version": "1.0.0",
+  "description": "A TypeScript-based web todo application with AI integration",
+  "main": "src/backend/server.ts",
+  "scripts": {
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "tsc --p tsconfig.build.json",
+    "build:frontend": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run test/e2e/**/*.e2e.spec.ts",
+    "start": "node dist/backend/server.js",
+    "start:frontend": "vite preview",
+    "dev": "nodemon src/backend/server.ts",
+    "dev:frontend": "vite",
+    "dev:full": "concurrently \"npm run dev\" \"npm run dev:frontend\"",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
+    "clean": "rm -rf dist",
+    "clean:full": "rm -rf dist node_modules/.vite node_modules/.cache",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "openai": "^4.20.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^14.0.0",
+    "@types/express": "^4.17.20",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.8.9",
+    "@types/react": "^18.2.33",
+    "@types/react-dom": "^18.3.7",
+    "@types/testing-library__react": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^6.8.0",
+    "@typescript-eslint/parser": "^6.8.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.52.0",
+    "fast-check": "^3.12.0",
+    "nodemon": "^3.0.1",
+    "prettier": "^3.0.3",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2",
+    "vite": "^7.1.4",
+    "vitest": "^0.34.6"
+  },
+  "keywords": [
+    "todo",
+    "ai",
+    "typescript",
+    "express",
+    "react"
+  ],
+  "author": "TodoAI Project Team",
+  "license": "MIT"
+}
